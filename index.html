@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orion World · Guatemala City</title>
+  </head>
+  <body>
+    <div id="map"></div>
+
+    <div id="search" class="panel">
+      <input id="search-input" type="search" placeholder="Search places in Guatemala City…" autocomplete="off" />
+      <ul id="search-results" hidden></ul>
+    </div>
+
+    <div id="layers" class="panel">
+      <h2>Base map</h2>
+      <label><input type="radio" name="basemap" value="streets" checked /> Streets</label>
+      <label><input type="radio" name="basemap" value="light" /> Light</label>
+      <label><input type="radio" name="basemap" value="satellite" /> Satellite</label>
+      <h2>Options</h2>
+      <label><input type="checkbox" id="toggle-3d" /> 3D buildings</label>
+      <h2>Data layers</h2>
+      <p class="muted">Boundaries, roads and POIs arrive in step 2.</p>
+      <button id="reset-view" type="button">Reset to metro area</button>
+    </div>
+
+    <div id="coords" class="panel"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
