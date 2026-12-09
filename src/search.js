@@ -1,5 +1,5 @@
 import * as maplibregl from 'maplibre-gl';
-import { CITY_CENTER, GEOCODER_URL, METRO_BOUNDS } from './config.js';
+import { CITY_CENTER, GEOCODER_URL, METRO_BOUNDS, NOMINATIM_URL } from './config.js';
 
 const debounce = (fn, ms) => {
   let t;
@@ -13,6 +13,32 @@ function label(p) {
   const name = p.name || p.street || '';
   const rest = [p.street && p.name ? p.street : null, p.district, p.city, p.state].filter(Boolean);
   return { name, detail: [...new Set(rest)].join(', ') };
+}
+
+const withTimeout = (signal, ms) => AbortSignal.any([signal, AbortSignal.timeout(ms)]);
+
+/** Photon first; if it is slow or down, fall back to Nominatim (both OpenStreetMap). */
+async function geocode(q, photonUrl, signal) {
+  try {
+    const r = await fetch(photonUrl, { signal: withTimeout(signal, 5000) });
+    if (!r.ok) throw new Error(`Photon ${r.status}`);
+    return await r.json();
+  } catch (err) {
+    if (signal.aborted) throw err;
+    const [[w, s], [e, n]] = METRO_BOUNDS;
+    const url = `${NOMINATIM_URL}?format=jsonv2&limit=6&countrycodes=gt&viewbox=${w - 0.3},${n + 0.3},${e + 0.3},${s - 0.3}&q=${encodeURIComponent(q)}`;
+    const rows = await fetch(url, { signal: withTimeout(signal, 8000) }).then((r) => r.json());
+    return {
+      features: rows.map((row) => {
+        const [name, ...rest] = row.display_name.split(', ');
+        const b = row.boundingbox.map(Number); // [minLat, maxLat, minLon, maxLon]
+        return {
+          geometry: { type: 'Point', coordinates: [Number(row.lon), Number(row.lat)] },
+          properties: { name: row.name || name, city: rest.slice(0, 3).join(', '), extent: [b[2], b[1], b[3], b[0]] },
+        };
+      }),
+    };
+  }
 }
 
 export function initSearch(map) {
@@ -32,7 +58,7 @@ export function initSearch(map) {
     const c = map.getCenter() ?? { lng: CITY_CENTER[0], lat: CITY_CENTER[1] };
     const url = `${GEOCODER_URL}?q=${encodeURIComponent(q)}&limit=6&lat=${c.lat}&lon=${c.lng}&bbox=${w - 0.3},${s - 0.3},${e + 0.3},${n + 0.3}`;
     try {
-      const data = await fetch(url, { signal: controller.signal }).then((r) => r.json());
+      const data = await geocode(q, url, controller.signal);
       list.innerHTML = '';
       if (!data.features?.length) {
         list.innerHTML = '<li class="muted">No results</li>';

@@ -21,3 +21,6 @@ export const BASEMAPS = {
 
 // Photon (OpenStreetMap-based geocoder), biased to the metro area.
 export const GEOCODER_URL = 'https://photon.komoot.io/api/';
+
+// Fallback geocoder. Usage policy: max 1 request/second, no bulk use.
+export const NOMINATIM_URL = 'https://nominatim.openstreetmap.org/search';
