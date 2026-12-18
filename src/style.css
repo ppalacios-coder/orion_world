@@ -69,7 +69,16 @@ body { font: 14px/1.4 Helvetica, Arial, sans-serif; color: #111; }
 @media (prefers-reduced-motion: reduce) {
   #layers-body, #layers-toggle .chevron { transition: none; }
 }
+/* Glass look: translucent so the map shows through, blurred so text stays readable. */
+#layers { background: rgba(255,255,255,.55); -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6); border: 1px solid rgba(255,255,255,.55); box-shadow: 0 4px 18px rgba(0,0,0,.18); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { #layers { background: rgba(255,255,255,.94); } }
+#layers .tier { border-top-color: rgba(0,0,0,.1); }
+#layers button#reset-view { background: rgba(255,255,255,.6); border-color: rgba(0,0,0,.15); }
+
 @media (max-width: 640px) {
-  /* Sit under the search box, clear of the zoom controls at the bottom right. */
-  #layers { top: 62px; bottom: auto; max-height: calc(100dvh - 62px - 170px); width: min(240px, calc(100vw - 24px)); }
+  /* Upper-right corner beside a narrower search box; opens downward and widens to the left. */
+  #search { width: calc(100vw - 24px - 112px - 8px); }
+  #layers { top: 12px; right: 12px; bottom: auto; width: 112px; max-height: calc(100dvh - 12px - 170px); transition: width .25s ease; }
+  #layers:not(.collapsed) { width: min(240px, calc(100vw - 24px)); z-index: 4; }
+  #layers.collapsed { padding: 10px 12px; }
 }
