@@ -42,7 +42,13 @@ body { font: 14px/1.4 Helvetica, Arial, sans-serif; color: #111; }
 .tier summary { cursor: pointer; font-weight: bold; font-size: 13px; padding: 2px 0; list-style-position: outside; }
 .tier-tag { display: inline-block; font-size: 10px; font-weight: bold; letter-spacing: .05em; text-transform: uppercase; border: 1px solid #111; border-radius: 3px; padding: 0 4px; margin-right: 4px; }
 .tier h2 { margin-top: 8px !important; }
+.feed-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .feed-status { font-size: 11px; margin-left: auto; }
+.feed-status[data-state="loading"] { font-style: italic; }
+.feed-status[data-state="error"] { color: #b91c1c; }
+.feed-legend { display: flex; flex-wrap: wrap; gap: 2px 8px; font-size: 11px; margin: 0 0 4px 20px; }
+.feed-legend[hidden] { display: none; }
+.feed-note { font-size: 11px; margin: 4px 0 0; }
 
 /* Hover metadata tooltip */
 #hover-tip { position: absolute; top: 0; left: 0; z-index: 3; pointer-events: none; max-width: 240px; padding: 6px 9px; background: #fff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,.2); font-size: 13px; }
