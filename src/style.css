@@ -14,7 +14,15 @@ body { font: 14px/1.4 Helvetica, Arial, sans-serif; color: #111; }
 #layers { top: 12px; right: 12px; padding: 10px 14px; width: 200px; }
 #layers h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #555; margin: 10px 0 4px; }
 #layers h2:first-child { margin-top: 0; }
-#layers label { display: block; padding: 2px 0; cursor: pointer; }
+#layers label { display: flex; align-items: center; gap: 6px; padding: 2px 0; cursor: pointer; }
+#layers { max-height: calc(100vh - 24px); overflow: auto; }
+.swatch { display: inline-block; width: 16px; flex: none; }
+.swatch.dash { border-top: 2px dashed #111; }
+.swatch.thin { border-top: 1px solid #444; }
+.swatch.road { height: 4px; background: #ea580c; border-radius: 2px; }
+.swatch.dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.2); }
+.maplibregl-popup-content { font: 13px/1.4 Helvetica, Arial, sans-serif; }
+.maplibregl-popup-content .muted { font-size: 12px; margin-top: 2px; }
 #layers p { margin: 0; font-size: 12px; }
 #layers button { margin-top: 10px; width: 100%; padding: 6px; font: inherit; border: 1px solid #ccc; background: #fafafa; border-radius: 6px; cursor: pointer; }
 

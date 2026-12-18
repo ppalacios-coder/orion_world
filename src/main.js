@@ -5,6 +5,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { METRO_BOUNDS } from './config.js';
 import { resolveStyle, set3DBuildings } from './basemap.js';
 import { initSearch } from './search.js';
+import { POI_KINDS, initLayerInteractions, restoreLayers, setLayer } from './layers.js';
 
 // MapLibre v6 ships its worker as a separate module; point it at the bundled copy.
 maplibregl.setWorkerUrl(workerUrl);
@@ -30,10 +31,27 @@ const toggle3d = document.getElementById('toggle-3d');
 document.querySelectorAll('input[name="basemap"]').forEach((el) =>
   el.addEventListener('change', async () => {
     map.setStyle(await resolveStyle(el.value));
-    map.once('style.load', () => set3DBuildings(map, toggle3d.checked));
+    map.once('style.load', () => {
+      set3DBuildings(map, toggle3d.checked);
+      restoreLayers(map);
+    });
   }),
 );
-map.on('load', () => set3DBuildings(map, false));
+// Data layer toggles. POI checkboxes are generated from POI_KINDS so the legend matches the map.
+const poiBox = document.getElementById('poi-toggles');
+for (const [kind, { label, color }] of Object.entries(POI_KINDS)) {
+  const row = document.createElement('label');
+  row.innerHTML = `<input type="checkbox" data-layer="poi-${kind}" /> <span class="swatch dot" style="background:${color}"></span> ${label}`;
+  poiBox.append(row);
+}
+const layerInputs = document.querySelectorAll('input[data-layer]');
+layerInputs.forEach((el) => el.addEventListener('change', () => setLayer(map, el.dataset.layer, el.checked)));
+
+map.on('load', () => {
+  set3DBuildings(map, false);
+  layerInputs.forEach((el) => el.checked && setLayer(map, el.dataset.layer, true));
+  initLayerInteractions(map);
+});
 toggle3d.addEventListener('change', () => set3DBuildings(map, toggle3d.checked));
 
 document.getElementById('reset-view').addEventListener('click', () =>
