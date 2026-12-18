@@ -2,7 +2,7 @@
 //
 //   Tier 1  Base map      basemaps, 3D terrain
 //   Tier 2  Static data   boundaries, roads, places, 3D buildings, hover metadata
-//   Tier 3  Live feeds    dynamic feeds (step 3)
+//   Tier 3  Live feeds    weather, earthquakes, volcanoes, air quality (feed-sources.js)
 //
 // Clearance is cumulative: Tier N clearance sees tiers 1..N.
 // Set it with ?tier=N in the URL (e.g. ?tier=1 for home active-works spotting, ?tier=3 for CityLab).
@@ -17,7 +17,7 @@ export const TIERS = {
     label: 'Static data',
     items: ['buildings3d', 'hover', 'municipios', 'zonas', 'roads', 'poi-school', 'poi-university', 'poi-hospital', 'poi-mall', 'poi-transit'],
   },
-  3: { label: 'Live feeds', items: ['feeds'] },
+  3: { label: 'Live feeds', items: ['feeds', 'feed-weather', 'feed-quakes', 'feed-volcanoes', 'feed-air'] },
 };
 export const MAX_TIER = 3;
 

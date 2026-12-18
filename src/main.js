@@ -80,7 +80,7 @@ toggle3d?.addEventListener('change', () => {
   updatePitch(buildingsOn());
 });
 
-// Tier 3: live feeds (placeholder until step 3).
+// Tier 3: live feeds (see feed-sources.js).
 const feedBox = document.getElementById('feed-toggles');
 if (feedBox) initFeedsPanel(map, feedBox);
 
