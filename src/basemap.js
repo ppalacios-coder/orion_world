@@ -23,7 +23,7 @@ export async function resolveStyle(name) {
   return satelliteStyle();
 }
 
-/** Toggle 3D building extrusions. Adds a fill-extrusion layer if the style has none. */
+/** Tier 2: toggle 3D building extrusions (OpenFreeMap / OpenStreetMap footprints and heights). */
 export function set3DBuildings(map, on) {
   const style = map.getStyle();
   if (!style) return;
@@ -55,5 +55,4 @@ export function set3DBuildings(map, on) {
       map.setLayoutProperty(l.id, 'visibility', 'none');
     }
   }
-  map.easeTo({ pitch: on ? 55 : 0, duration: 800 });
 }

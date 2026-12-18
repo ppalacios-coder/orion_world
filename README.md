@@ -50,6 +50,19 @@ Known gaps: Overture has no zone polygons for Mixco and other municipios, and it
 transit coverage is thin (31 stations, a few Transmetro stops). A full Transmetro / bus
 network from OpenStreetMap is a candidate for step 3.
 
+## Tiers
+
+Every layer belongs to one tier, defined in `src/tiers.js`; the layer panel shows them as three groups.
+
+| Tier | Content |
+|---|---|
+| 1 Base map | Streets / Light / Satellite, 3D terrain (AWS Terrain Tiles, SRTM) |
+| 2 Static data | Municipios, zonas, roads, places, 3D buildings (OpenFreeMap/OSM), hover metadata |
+| 3 Live feeds | Placeholder; feeds register in `src/feeds.js` (step 3) |
+
+`?tier=N` limits a view to tiers 1..N (e.g. `?tier=1` for home active-works spotting, `?tier=3` or no parameter for CityLab).
+**This is view-level filtering only.** The site and `public/data/*.geojson` are public; real clearance needs authentication (step 4).
+
 ## Develop
 
 ```bash

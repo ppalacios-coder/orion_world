@@ -1,4 +1,5 @@
 import * as maplibregl from 'maplibre-gl';
+import { allowed } from './tiers.js';
 
 // Static data layers built by scripts/build_layers.py into public/data/.
 // Each file is fetched the first time its layer is turned on, so the initial load stays light.
@@ -22,6 +23,8 @@ const GROUPS = {
   municipios: {
     source: 'municipios',
     layers: [
+      // Transparent fill so the whole municipio area answers hover queries.
+      { id: 'municipios-fill', type: 'fill', paint: { 'fill-color': '#000', 'fill-opacity': 0 } },
       { id: 'municipios-line', type: 'line', paint: { 'line-color': '#111', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.2, 14, 2.5], 'line-dasharray': [3, 2] } },
       { id: 'municipios-label', type: 'symbol', top: true, maxzoom: 13,
         layout: { 'text-field': ['get', 'name'], 'text-font': FONT, 'text-size': 13, 'text-transform': 'uppercase', 'text-letter-spacing': 0.08 },
@@ -88,6 +91,7 @@ function hideGroup(map, id) {
 }
 
 export function setLayer(map, id, on) {
+  if (on && !allowed(id)) return; // above this view's tier clearance
   if (on) {
     enabled.add(id);
     return addGroup(map, id).catch((e) => console.error('Layer failed to load', e));
@@ -129,18 +133,16 @@ export function initLayerInteractions(map) {
     map.on('mouseleave', l, () => (map.getCanvas().style.cursor = ''));
   }
 
-  // Zone hover highlight + name in the coordinates readout.
+  // Zone hover highlight (the tooltip itself lives in hover.js).
   let hovered = null;
   map.on('mousemove', 'orion-zonas-fill', (e) => {
     const f = e.features[0];
     if (hovered !== null) map.setFeatureState({ source: 'zonas', id: hovered }, { hover: false });
     hovered = f.id;
     map.setFeatureState({ source: 'zonas', id: hovered }, { hover: true });
-    map.getCanvas().title = `${f.properties.name} · ${f.properties.municipio}`;
   });
   map.on('mouseleave', 'orion-zonas-fill', () => {
     if (hovered !== null && map.getSource('zonas')) map.setFeatureState({ source: 'zonas', id: hovered }, { hover: false });
     hovered = null;
-    map.getCanvas().title = '';
   });
 }
