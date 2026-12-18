@@ -32,3 +32,18 @@ body { font: 14px/1.4 Helvetica, Arial, sans-serif; color: #111; }
 @media (max-width: 640px) {
   #layers { top: auto; bottom: 120px; right: 12px; width: 170px; }
 }
+
+/* Tier groups */
+#layers { width: 220px; }
+#clearance:empty { display: none; }
+#clearance { font-size: 12px; margin-bottom: 6px; }
+.tier { border-top: 1px solid #e5e5e5; padding: 6px 0 4px; }
+.tier:first-of-type { border-top: 0; padding-top: 0; }
+.tier summary { cursor: pointer; font-weight: bold; font-size: 13px; padding: 2px 0; list-style-position: outside; }
+.tier-tag { display: inline-block; font-size: 10px; font-weight: bold; letter-spacing: .05em; text-transform: uppercase; border: 1px solid #111; border-radius: 3px; padding: 0 4px; margin-right: 4px; }
+.tier h2 { margin-top: 8px !important; }
+.feed-status { font-size: 11px; margin-left: auto; }
+
+/* Hover metadata tooltip */
+#hover-tip { position: absolute; top: 0; left: 0; z-index: 3; pointer-events: none; max-width: 240px; padding: 6px 9px; background: #fff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,.2); font-size: 13px; }
+#hover-tip .muted { font-size: 12px; }

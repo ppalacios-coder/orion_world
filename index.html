@@ -14,19 +14,37 @@
     </div>
 
     <div id="layers" class="panel">
-      <h2>Base map</h2>
-      <label><input type="radio" name="basemap" value="streets" checked /> Streets</label>
-      <label><input type="radio" name="basemap" value="light" /> Light</label>
-      <label><input type="radio" name="basemap" value="satellite" /> Satellite</label>
-      <h2>Options</h2>
-      <label><input type="checkbox" id="toggle-3d" /> 3D buildings</label>
-      <h2>Boundaries</h2>
-      <label><input type="checkbox" data-layer="municipios" checked /> <span class="swatch dash"></span> Municipios</label>
-      <label><input type="checkbox" data-layer="zonas" checked /> <span class="swatch thin"></span> Zonas</label>
-      <h2>Roads</h2>
-      <label><input type="checkbox" data-layer="roads" /> <span class="swatch road"></span> Major roads</label>
-      <h2>Places</h2>
-      <div id="poi-toggles"></div>
+      <div id="clearance" class="muted"></div>
+
+      <details class="tier" data-tier="1" open>
+        <summary><span class="tier-tag">Tier 1</span> Base map</summary>
+        <h2>Style</h2>
+        <label><input type="radio" name="basemap" value="streets" checked /> Streets</label>
+        <label><input type="radio" name="basemap" value="light" /> Light</label>
+        <label><input type="radio" name="basemap" value="satellite" /> Satellite</label>
+        <h2>3D</h2>
+        <label><input type="checkbox" id="toggle-terrain" /> 3D terrain</label>
+      </details>
+
+      <details class="tier" data-tier="2" open>
+        <summary><span class="tier-tag">Tier 2</span> Static data</summary>
+        <h2>Options</h2>
+        <label><input type="checkbox" id="toggle-3d" /> 3D buildings</label>
+        <label><input type="checkbox" id="toggle-hover" checked /> Hover metadata</label>
+        <h2>Boundaries</h2>
+        <label><input type="checkbox" data-layer="municipios" checked /> <span class="swatch dash"></span> Municipios</label>
+        <label><input type="checkbox" data-layer="zonas" checked /> <span class="swatch thin"></span> Zonas</label>
+        <h2>Roads</h2>
+        <label><input type="checkbox" data-layer="roads" /> <span class="swatch road"></span> Major roads</label>
+        <h2>Places</h2>
+        <div id="poi-toggles"></div>
+      </details>
+
+      <details class="tier" data-tier="3" open>
+        <summary><span class="tier-tag">Tier 3</span> Live feeds</summary>
+        <div id="feed-toggles"></div>
+      </details>
+
       <button id="reset-view" type="button">Reset to metro area</button>
     </div>
 
