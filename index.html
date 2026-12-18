@@ -20,8 +20,13 @@
       <label><input type="radio" name="basemap" value="satellite" /> Satellite</label>
       <h2>Options</h2>
       <label><input type="checkbox" id="toggle-3d" /> 3D buildings</label>
-      <h2>Data layers</h2>
-      <p class="muted">Boundaries, roads and POIs arrive in step 2.</p>
+      <h2>Boundaries</h2>
+      <label><input type="checkbox" data-layer="municipios" checked /> <span class="swatch dash"></span> Municipios</label>
+      <label><input type="checkbox" data-layer="zonas" checked /> <span class="swatch thin"></span> Zonas</label>
+      <h2>Roads</h2>
+      <label><input type="checkbox" data-layer="roads" /> <span class="swatch road"></span> Major roads</label>
+      <h2>Places</h2>
+      <div id="poi-toggles"></div>
       <button id="reset-view" type="button">Reset to metro area</button>
     </div>
 
