@@ -8,11 +8,14 @@ import { initSearch } from './search.js';
 import { POI_KINDS, initLayerInteractions, restoreLayers, setLayer } from './layers.js';
 import { setTerrain } from './terrain.js';
 import { initHover } from './hover.js';
+import { initLegendToggle } from './legend-toggle.js';
 import { initFeedsPanel, restoreFeeds } from './feeds.js';
 import { CLEARANCE, MAX_TIER, allowed } from './tiers.js';
 
 // MapLibre v6 ships its worker as a separate module; point it at the bundled copy.
 maplibregl.setWorkerUrl(workerUrl);
+
+initLegendToggle();
 
 const map = new maplibregl.Map({
   container: 'map',

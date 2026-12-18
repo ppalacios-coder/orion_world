@@ -53,3 +53,32 @@ body { font: 14px/1.4 Helvetica, Arial, sans-serif; color: #111; }
 /* Hover metadata tooltip */
 #hover-tip { position: absolute; top: 0; left: 0; z-index: 3; pointer-events: none; max-width: 240px; padding: 6px 9px; background: #fff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,.2); font-size: 13px; }
 #hover-tip .muted { font-size: 12px; }
+
+/* Collapsible map key */
+#layers { display: flex; flex-direction: column; overflow: hidden; }
+#layers #layers-toggle { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; margin: 0 0 6px; padding: 2px 0; border: 0; background: none; font: inherit; font-weight: bold; font-size: 13px; color: inherit; cursor: pointer; }
+#layers-toggle:focus-visible { outline: 2px solid #111; outline-offset: 2px; border-radius: 4px; }
+#layers-toggle .chevron { flex: none; transition: transform .25s ease; }
+#layers.collapsed #layers-toggle { margin-bottom: 0; }
+#layers.collapsed #layers-toggle .chevron { transform: rotate(-90deg); }
+#layers-body { display: grid; grid-template-rows: 1fr; min-height: 0; overflow: hidden; transition: grid-template-rows .25s ease, opacity .2s ease; }
+#layers-inner { min-height: 0; overflow: auto; }
+#layers.collapsed #layers-body { grid-template-rows: 0fr; opacity: 0; }
+#layers.collapsed { padding-top: 8px; padding-bottom: 8px; }
+#layers.no-anim, #layers.no-anim * { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  #layers-body, #layers-toggle .chevron { transition: none; }
+}
+/* Glass look: translucent so the map shows through, blurred so text stays readable. */
+#layers { background: rgba(255,255,255,.55); -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6); border: 1px solid rgba(255,255,255,.55); box-shadow: 0 4px 18px rgba(0,0,0,.18); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { #layers { background: rgba(255,255,255,.94); } }
+#layers .tier { border-top-color: rgba(0,0,0,.1); }
+#layers button#reset-view { background: rgba(255,255,255,.6); border-color: rgba(0,0,0,.15); }
+
+@media (max-width: 640px) {
+  /* Upper-right corner beside a narrower search box; opens downward and widens to the left. */
+  #search { width: calc(100vw - 24px - 112px - 8px); }
+  #layers { top: 12px; right: 12px; bottom: auto; width: 112px; max-height: calc(100dvh - 12px - 170px); transition: width .25s ease; }
+  #layers:not(.collapsed) { width: min(240px, calc(100vw - 24px)); z-index: 4; }
+  #layers.collapsed { padding: 10px 12px; }
+}

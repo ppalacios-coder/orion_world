@@ -14,6 +14,11 @@
     </div>
 
     <div id="layers" class="panel">
+      <button id="layers-toggle" type="button" aria-expanded="true" aria-controls="layers-body">
+        <span>Map key</span>
+        <svg class="chevron" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div id="layers-body"><div id="layers-inner">
       <div id="clearance" class="muted"></div>
 
       <details class="tier" data-tier="1" open>
@@ -46,6 +51,7 @@
       </details>
 
       <button id="reset-view" type="button">Reset to metro area</button>
+      </div></div>
     </div>
 
     <div id="coords" class="panel"></div>
